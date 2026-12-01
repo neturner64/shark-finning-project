@@ -6,7 +6,190 @@
   <title>Beneath the Surface: The Case Against Shark Finning</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* Extra styles for the new Market & Waste visual and 7-card grid */
+    /* Photo-rich layout upgrades */
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      background: #082f49;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+    .hero-photo-frame:hover img {
+      transform: scale(1.03);
+    }
+    .hero-photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.15rem;
+      background: linear-gradient(to top, rgba(7, 25, 41, 0.94), rgba(7, 25, 41, 0.25));
+      font-size: 0.85rem;
+      color: #e0f2fe;
+    }
+    .hero-photo-caption strong {
+      color: var(--accent);
+    }
+
+    /* Evidence & Reality Photo Gallery */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-top: 1.5rem;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card.featured-wide {
+      grid-column: 1 / -1;
+    }
+    .photo-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #04111d;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+    .photo-card.featured-wide img {
+      height: 410px;
+    }
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+    .photo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 25, 41, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .photo-badge.warn {
+      border-color: rgba(245, 158, 11, 0.75);
+      color: #fcd34d;
+    }
+    .photo-body {
+      padding: 1.15rem 1.35rem 1.3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .photo-body h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .photo-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .photo-credit {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      font-size: 0.76rem;
+      color: #7ea3c2;
+    }
+
+    /* Diagram & Map white-backed frames for crisp readability */
+    .light-media-frame {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin: 1rem 0 0.75rem;
+      border: 1px solid var(--border);
+    }
+    .light-media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+
+    /* Species Breakdown Grid (4 Top Harvested Species) */
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-top: 1.4rem;
+    }
+    .species-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .species-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .species-card:hover img {
+      transform: scale(1.04);
+    }
+    .species-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+    .species-sci {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .species-body h4 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .species-body p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .species-stat {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    /* Donut & Full-Span Cards */
     .full-span-card {
       grid-column: 1 / -1;
       margin-top: 1.5rem;
@@ -21,705 +204,3 @@
       background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.2rem 1rem;
-      text-align: center;
-    }
-    .donut-svg {
-      width: 120px;
-      height: 120px;
-      display: block;
-      margin: 0 auto 0.7rem;
-    }
-    .donut-item h4 {
-      margin: 0 0 0.35rem;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-    .donut-item p {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-    .tag-counter {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-    }
-    @media (max-width: 760px) {
-      .donut-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <!-- Sticky Navigation -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Primary Navigation">
-      <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        Shark Conservation Project
-      </a>
-      <ul class="nav-links">
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#perspectives">Pros &amp; Cons</a></li>
-        <li><a href="#visuals">Data Visuals</a></li>
-        <li><a href="#research">Research (7)</a></li>
-        <li><a href="#action">Call to Action</a></li>
-        <li><a href="#works-cited">Works Cited</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Hero Section -->
-  <section id="top" class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">US 101US · Noah Turner &amp; Ian Brandon · Prof. Michelle Holt</p>
-        <h1>Beneath the Surface: Why Ending Shark Finning Requires Stronger Ocean Protections</h1>
-        <div class="rq-box">
-          <span class="badge">Research Question</span>
-          <p>Why does the global shark fin trade continue to drive sharks toward extinction despite widespread bans, and what policy and cultural shifts are necessary to protect marine ecosystems?</p>
-        </div>
-        <p class="thesis">
-          <strong>Core Argument:</strong> Although defenders link shark fin soup to centuries of tradition, status, and unproven wellness claims (Chong Kio Enterprise Limited; Hua), the trade wastes up to 99% of each animal and threatens two-thirds of traded species (<em>Shark Finning Prohibition Act</em>; Nicoletti). Because finning bans alone have unintentionally expanded shark meat markets, lasting conservation requires pairing strict catch limits and DNA trade enforcement with public demand reduction (Duncan; Vance; WildAid).
-        </p>
-        <div class="hero-actions">
-          <a href="#perspectives" class="btn btn-primary">Explore Pros &amp; Cons</a>
-          <a href="#research" class="btn btn-secondary">View All 7 Sources</a>
-        </div>
-      </div>
-
-      <!-- Custom Original SVG Hero Illustration -->
-      <div class="hero-visual" aria-label="Stylized ocean graphic illustrating shark conservation">
-        <svg viewBox="0 0 500 380" role="img" aria-labelledby="heroSvgTitle heroSvgDesc" class="hero-svg">
-          <title id="heroSvgTitle">Ocean depth illustration with shark silhouette</title>
-          <desc id="heroSvgDesc">Stylized deep-sea scene showing a shark gliding through ocean currents with conservation highlight text.</desc>
-          <defs>
-            <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
-              <stop offset="55%" stop-color="#0369a1" stop-opacity="0.55" />
-              <stop offset="100%" stop-color="#082f49" stop-opacity="0.95" />
-            </linearGradient>
-            <linearGradient id="sharkGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e0f2fe" />
-              <stop offset="100%" stop-color="#38bdf8" />
-            </linearGradient>
-          </defs>
-          <rect width="500" height="380" rx="20" fill="url(#oceanGrad)" />
-          <polygon points="90,0 160,0 230,380 120,380" fill="#bae6fd" opacity="0.07" />
-          <polygon points="240,0 320,0 410,380 300,380" fill="#bae6fd" opacity="0.06" />
-          <path d="M0,70 Q125,40 250,70 T500,70 L500,0 L0,0 Z" fill="#38bdf8" opacity="0.16" />
-          <g transform="translate(55, 130)">
-            <path d="M25,75 C85,48 165,42 235,55 C265,30 278,12 285,0 C289,22 292,42 300,56 C332,63 360,72 390,82 C358,92 332,99 298,105 C284,122 268,136 250,142 C256,125 258,113 255,104 C198,108 135,103 82,92 L35,126 L54,87 L10,58 Z" fill="url(#sharkGrad)" opacity="0.95" />
-            <circle cx="348" cy="79" r="3.5" fill="#082f49" />
-            <path d="M295,73 L292,89 M303,74 L300,90 M311,75 L308,90" stroke="#082f49" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-          </g>
-          <circle cx="110" cy="270" r="6" fill="#e0f2fe" opacity="0.35" />
-          <circle cx="132" cy="245" r="4" fill="#e0f2fe" opacity="0.45" />
-          <circle cx="395" cy="120" r="5" fill="#e0f2fe" opacity="0.35" />
-          <circle cx="415" cy="95" r="3" fill="#e0f2fe" opacity="0.5" />
-          <rect x="24" y="308" width="452" height="48" rx="12" fill="#082f49" opacity="0.85" />
-          <text x="40" y="337" fill="#e0f2fe" font-size="13.5" font-family="system-ui, sans-serif" font-weight="600">
-            Slow-growing apex predators cannot survive industrial-scale finning.
-          </text>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Key Metrics Strip -->
-    <div class="container stats-strip">
-      <article class="stat-card">
-        <span class="stat-num">~100M</span>
-        <span class="stat-label">Estimated sharks killed globally every year (Vance)</span>
-      </article>
-      <article class="stat-card">
-        <span class="stat-num">2 / 3</span>
-        <span class="stat-label">Traded shark species now at risk of extinction (Nicoletti)</span>
-      </article>
-      <article class="stat-card">
-        <span class="stat-num">95–99%</span>
-        <span class="stat-label">Shark body wasted when harvested only for fins (U.S. Congress)</span>
-      </article>
-      <article class="stat-card">
-        <span class="stat-num">86 Species</span>
-        <span class="stat-label">Found across 9,820 fins in one Hong Kong market (Nicoletti)</span>
-      </article>
-    </div>
-  </section>
-
-  <!-- Component 1: Overview & Ecological Impact -->
-  <section id="overview" class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Component 1 · Sharing Research Knowledge</p>
-        <h2>What Is Shark Finning—and Why Haven't Bans Stopped the Crisis?</h2>
-        <p class="section-lead">
-          Shark finning slices off a shark's fins for luxury soup—often discarding 95–99% of the animal's body at sea because fins sell for roughly $100 per pound while shark meat fetches far less (<em>Shark Finning Prohibition Act</em>; Vance).
-        </p>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h3>Slow Biology Meets a Policy Loophole</h3>
-          <p>
-            Sharks grow slowly and take many years to produce offspring, making them one of the marine world's most vulnerable groups when tens of millions are removed every year. In the United States, Congress passed the 2000 <em>Shark Finning Prohibition Act</em> to ban this wastefulness and protect heavily targeted populations like Hawaii's native blue shark (<em>Shark Finning Prohibition Act</em>).
-          </p>
-          <p>
-            Yet recent scientific research covered by <em>Smithsonian Magazine</em> reveals that global shark mortality actually climbed after finning bans took effect: requiring fishers to land whole carcasses unintentionally opened up new commercial markets for shark meat (Duncan). Meanwhile, 2025 DNA sampling in Thailand confirmed that endangered, extinction-risk species are still actively sold in fin markets (WildAid).
-          </p>
-        </div>
-
-        <!-- Original SVG Ecological Cascade Diagram -->
-        <div class="card visual-card">
-          <h3>Ecological Cascade: Why Losing Sharks Hurts the Whole Ocean</h3>
-          <svg viewBox="0 0 460 230" role="img" aria-label="Flowchart showing trophic cascade from shark loss" class="diagram-svg">
-            <rect x="10" y="20" width="128" height="80" rx="12" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.5" />
-            <text x="74" y="50" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700">1. Sharks Removed</text>
-            <text x="74" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">Blue, silky &amp; hammerhead</text>
-            <text x="74" y="84" text-anchor="middle" fill="#94a3b8" font-size="11">sharks overharvested</text>
-
-            <path d="M142,60 L164,60" stroke="#38bdf8" stroke-width="2.5" />
-
-            <rect x="166" y="20" width="128" height="80" rx="12" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.5" />
-            <text x="230" y="50" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700">2. Mid-Predators Surge</text>
-            <text x="230" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">Rays &amp; smaller predators</text>
-            <text x="230" y="84" text-anchor="middle" fill="#94a3b8" font-size="11">multiply unchecked</text>
-
-            <path d="M298,60 L320,60" stroke="#38bdf8" stroke-width="2.5" />
-
-            <rect x="322" y="20" width="128" height="80" rx="12" fill="#1e3a5f" stroke="#f59e0b" stroke-width="1.5" />
-            <text x="386" y="50" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="700">3. Ecosystems Collapse</text>
-            <text x="386" y="70" text-anchor="middle" fill="#cbd5e1" font-size="11">Herbivorous fish drop;</text>
-            <text x="386" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11">ocean food webs destabilize</text>
-
-            <rect x="10" y="130" width="440" height="78" rx="12" fill="#0f2942" stroke="#0ea5e9" stroke-width="1.2" />
-            <text x="230" y="158" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">Why Sharks Cannot Bounce Back Quickly</text>
-            <text x="230" y="180" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Sharks mature slowly and produce few pups—so killing endangered species</text>
-            <text x="230" y="196" text-anchor="middle" fill="#cbd5e1" font-size="11.5">disrupts entire oceanic ecosystems, not just shark populations (WildAid).</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Component 2: Pros & Cons / Claims & Counterclaims -->
-  <section id="perspectives" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Component 2 · Argument, Claims &amp; Counterclaims</p>
-        <h2>Multiple Perspectives: Arguments For vs. Against the Shark Fin Trade</h2>
-        <p class="section-lead">
-          Understanding why shark fin demand persists—from cultural status to industry claims of traditional craftsmanship—makes the scientific case for stronger protection even clearer.
-        </p>
-      </div>
-
-      <!-- Interactive Perspective Filter -->
-      <div class="tab-controls" role="tablist" aria-label="Filter perspectives">
-        <button class="tab-btn active" data-view="both" role="tab" aria-selected="true">Side-by-Side Comparison</button>
-        <button class="tab-btn" data-view="cons" role="tab" aria-selected="false">Arguments Against Finning (Position)</button>
-        <button class="tab-btn" data-view="pros" role="tab" aria-selected="false">Defenses &amp; Counterclaims</button>
-      </div>
-
-      <div class="perspectives-grid" id="perspectivesGrid">
-        <!-- Counterclaims / "Pros" Column -->
-        <div class="perspective-col col-pros" data-col="pros">
-          <div class="col-header pros-header">
-            <span class="pill pill-amber">Counterclaims / Industry &amp; Cultural View</span>
-            <h3>Why Defenders Justify the Shark Fin Trade</h3>
-          </div>
-          <ul class="point-list">
-            <li>
-              <strong>Claimed Health &amp; Recovery Benefits:</strong> Commercial sellers such as Chong Kio Enterprise Limited market shark fin as a traditional luxury food that supposedly boosts energy, iron, and collagen—leaning on centuries of culinary craftsmanship (Chong Kio Enterprise Limited).
-            </li>
-            <li>
-              <strong>"Whole-Shark Utilization" Defense:</strong> Even industry defenders admit wasteful finning has damaged their reputation, arguing instead that careful preparation and using other parts of the shark (like liver oil) separates responsible trade from wasteful finning (Chong Kio Enterprise Limited).
-            </li>
-            <li>
-              <strong>Cultural Prestige &amp; Status:</strong> Historically comparable to foie gras or black truffle, shark fin soup serves as a banquet symbol of wealth and honor, prized for its chewy texture even though the fin itself is flavorless (Hua).
-            </li>
-            <li>
-              <strong>Lucrative Economic Value &amp; Misleading Naming:</strong> At roughly $100 per pound, fins offer far higher profits than shark meat (Vance). Meanwhile, false health rumors and a Chinese name that literally translates to "fish wing" hide what diners are actually eating (Hua).
-            </li>
-          </ul>
-        </div>
-
-        <!-- Arguments Against Finning / "Cons" Column -->
-        <div class="perspective-col col-cons" data-col="cons">
-          <div class="col-header cons-header">
-            <span class="pill pill-teal">Core Argument / Conservation View</span>
-            <h3>Why Shark Finning Must Be Stopped</h3>
-          </div>
-          <ul class="point-list">
-            <li>
-              <strong>Two-Thirds of Traded Species Risk Extinction:</strong> U.S. and Chinese researchers surveying 9,820 fins in a Hong Kong market identified 86 different shark species—heavily dominated by blue sharks (found in 40% of Chinese markets), silky sharks, scalloped hammerheads, and blacktip sharks (Nicoletti).
-            </li>
-            <li>
-              <strong>DNA Proof of Endangered Species in Markets:</strong> Genetic testing of shark fins in Thailand revealed threatened species facing extinction are still being harvested, jeopardizing entire marine food webs (WildAid).
-            </li>
-            <li>
-              <strong>Extreme Waste &amp; Legal Precedent:</strong> Taking only fins discards 95–99% of the animal's body mass—the exact wastefulness that led the U.S. Congress to outlaw finning and protect Hawaii's blue sharks (<em>Shark Finning Prohibition Act</em>).
-            </li>
-            <li>
-              <strong>Bans Alone Aren't Enough—Stronger Protections Needed:</strong> Because anti-finning bans shifted fishing pressure into new shark meat markets, global shark deaths continue rising despite progress from WildAid celebrity campaigns (Jackie Chan, Yao Ming) and China's government banquet ban (Duncan; Vance).
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Synthesis Rebuttal Box -->
-      <div class="synthesis-box">
-        <h3>Synthesis: Evaluating Bias vs. Evidence</h3>
-        <p>
-          When we compare both sides, the trade's defenses fall apart under scrutiny. Industry claims about collagen and energy come from companies with a direct financial incentive to sell shark fin (Chong Kio Enterprise Limited), while unbiased cultural analysis shows the fin itself adds no flavor and is often disguised under the name "fish wing" (Hua). Meanwhile, independent market surveys, DNA barcoding, and federal fisheries data confirm massive waste and rising extinction risk (Nicoletti; WildAid; <em>Shark Finning Prohibition Act</em>). Because public campaigns and official banquet bans prove cultural traditions can evolve (Vance), nations must pair demand reduction with strict catch limits and fishing bans to close the meat-market loophole (Duncan).
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Data Visuals Section -->
-  <section id="visuals" class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Data &amp; Visual Evidence</p>
-        <h2>Visualizing Market Data, Waste &amp; Policy Impact</h2>
-        <p class="section-lead">
-          Explore quantitative evidence from Hong Kong fin markets, U.S. Congressional reports, and global shark mortality studies.
-        </p>
-      </div>
-
-      <div class="two-col">
-        <!-- Visual 1: Policy Effectiveness Bar Chart -->
-        <div class="card">
-          <h3>Why Finning Bans Alone Didn't Drop Mortality</h3>
-          <p class="small-note">Synthesized from findings in Duncan (2024), Vance (2016), and WildAid (2025).</p>
-          <div class="bar-chart" aria-label="Comparison of conservation levers">
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Finning Bans Only (Loophole: New Meat Markets)</span>
-                <strong>Limited Impact</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill fill-amber" style="width: 35%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Demand Reduction (WildAid &amp; Banquet Bans)</span>
-                <strong>Strong Cultural Shift</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill fill-sky" style="width: 68%;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Catch Limits + Fishing Bans + DNA Enforcement</span>
-                <strong>Highest Protection</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill fill-teal" style="width: 96%;"></div></div>
-            </div>
-          </div>
-
-          <div class="callout-mini">
-            <strong>Key Insight (Logos):</strong> Banning finning stops at-sea discarding (<em>Shark Finning Prohibition Act</em>), but combining catch limits (Duncan), DNA market tracking (WildAid), and consumer education (Hua; Vance) closes every loophole.
-          </div>
-        </div>
-
-        <!-- Visual 2: Interactive Protection Impact Simulator -->
-        <div class="card simulator-card">
-          <h3>Interactive Impact Estimator: Protected Sharks</h3>
-          <p class="small-note">
-            Slide to compare one-time fin profit (~$100/lb, Vance) against the 95–99% body mass saved from wasteful discarding (<em>Shark Finning Prohibition Act</em>).
-          </p>
-
-          <label for="sharkSlider" class="slider-label">
-            Sharks Protected from Finning: <strong id="sharkCountDisplay">25</strong> sharks
-          </label>
-          <input type="range" id="sharkSlider" min="1" max="100" value="25" class="range-slider" />
-
-          <div class="sim-results">
-            <div class="sim-box">
-              <span class="sim-title">One-Time Fin Value</span>
-              <span class="sim-val amber-text" id="finValueDisplay">$10,000</span>
-              <span class="sim-sub">Est. ~4 lbs fins/shark × $100/lb (Vance)</span>
-            </div>
-            <div class="sim-box">
-              <span class="sim-title">Apex Predators Saved</span>
-              <span class="sim-val teal-text" id="carcassDisplay">25 living sharks</span>
-              <span class="sim-sub">Prevents 95–99% carcass waste (U.S. GPO)</span>
-            </div>
-          </div>
-          <p class="sim-caption" id="simMessage">
-            Protecting 25 sharks prevents a one-time extraction while preserving years of slow reproduction and ocean balance.
-          </p>
-        </div>
-
-        <!-- Visual 3: NEW Market Survey & Waste Donut Charts (From Nicoletti & U.S. GPO) -->
-        <div class="card full-span-card">
-          <h3>By the Numbers: Market Surveys &amp; Biological Waste</h3>
-          <p class="small-note">Data from Florida International University's Hong Kong survey of 9,820 fins across 86 species (Nicoletti) and the U.S. Congress report (<em>Shark Finning Prohibition Act</em>).</p>
-          <div class="donut-grid">
-            <!-- Donut 1: 95-99% Wasted -->
-            <div class="donut-item">
-              <svg viewBox="0 0 120 120" class="donut-svg" role="img" aria-label="97 percent wasted chart">
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#163a59" stroke-width="12" />
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#f59e0b" stroke-width="12"
-                        stroke-dasharray="280 289" stroke-linecap="round" transform="rotate(-90 60 60)" />
-                <text x="60" y="65" text-anchor="middle" fill="#fcd34d" font-size="20" font-weight="800">95–99%</text>
-              </svg>
-              <h4>Body Mass Wasted</h4>
-              <p>Fin-only harvesting discards nearly the entire shark (<em>Shark Finning Prohibition Act</em>).</p>
-            </div>
-
-            <!-- Donut 2: 67% At Risk -->
-            <div class="donut-item">
-              <svg viewBox="0 0 120 120" class="donut-svg" role="img" aria-label="67 percent species at risk chart">
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#163a59" stroke-width="12" />
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#f472b6" stroke-width="12"
-                        stroke-dasharray="193 289" stroke-linecap="round" transform="rotate(-90 60 60)" />
-                <text x="60" y="65" text-anchor="middle" fill="#f9a8d4" font-size="22" font-weight="800">67%</text>
-              </svg>
-              <h4>Species at Extinction Risk</h4>
-              <p>Two-thirds of species found in the global fin trade face extinction (Nicoletti).</p>
-            </div>
-
-            <!-- Donut 3: 40% Blue Sharks -->
-            <div class="donut-item">
-              <svg viewBox="0 0 120 120" class="donut-svg" role="img" aria-label="40 percent blue sharks in Chinese markets">
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#163a59" stroke-width="12" />
-                <circle cx="60" cy="60" r="46" fill="none" stroke="#38bdf8" stroke-width="12"
-                        stroke-dasharray="116 289" stroke-linecap="round" transform="rotate(-90 60 60)" />
-                <text x="60" y="65" text-anchor="middle" fill="#7dd3fc" font-size="22" font-weight="800">40%</text>
-              </svg>
-              <h4>Blue Shark Market Share</h4>
-              <p>The world's most overharvested shark appears in 40% of Chinese markets (Nicoletti).</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Research & Rhetorical Appeals Section (All 7 Annotated Sources Integrated) -->
-  <section id="research" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Integrated Research · Ethos, Pathos &amp; Logos</p>
-        <h2>Annotated Evidence Behind Our Argument (7 Sources)</h2>
-        <p class="section-lead">
-          Filter all seven research sources by rhetorical appeal or perspective to explore how commercial claims, cultural context, federal law, and field science fit together.
-        </p>
-      </div>
-
-      <!-- Interactive Ethos / Pathos / Logos / Counterclaim Filter -->
-      <div class="filter-bar" role="group" aria-label="Filter research by rhetorical appeal">
-        <button class="filter-btn active" data-filter="all">All Sources (7)</button>
-        <button class="filter-btn" data-filter="ethos">Ethos (Credibility)</button>
-        <button class="filter-btn" data-filter="logos">Logos (Logic &amp; Data)</button>
-        <button class="filter-btn" data-filter="pathos">Pathos (Urgency &amp; Status)</button>
-        <button class="filter-btn" data-filter="counter">Counterclaim / Cultural Context</button>
-      </div>
-
-      <div class="research-grid" id="researchGrid">
-        <!-- Source 1: Chong Kio -->
-        <article class="source-card" data-appeals="ethos logos counter">
-          <div class="source-meta">
-            <span class="source-pub">Chong Kio Product Encyclopedia</span>
-            <div class="appeal-tags">
-              <span class="tag tag-counter">Counterclaim</span>
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-            </div>
-          </div>
-          <h3>Shark Fin for Strength and Recovery</h3>
-          <p class="source-author">Chong Kio Enterprise Limited</p>
-          <p>
-            Explains why shark fin is valued as a traditional luxury food and claims health benefits such as energy, iron, and collagen. Rather than defending wasteful finning—which it admits hurt the industry's reputation—it emphasizes careful preparation and whole-shark use like liver oil.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Useful for building a fair counterargument by showing how industry defenders frame craftsmanship. However, because Chong Kio sells shark fin, strong financial bias and unproven health claims weaken its <em>Ethos</em> and <em>Logos</em>.
-          </div>
-        </article>
-
-        <!-- Source 2: Hua (2015) -->
-        <article class="source-card" data-appeals="logos pathos counter">
-          <div class="source-meta">
-            <span class="source-pub">TutorABC Chinese Blog · 2015</span>
-            <div class="appeal-tags">
-              <span class="tag tag-counter">Cultural Context</span>
-              <span class="tag tag-pathos">Pathos</span>
-              <span class="tag tag-logos">Logos</span>
-            </div>
-          </div>
-          <h3>Chinese Food Explained: Shark Fin Soup</h3>
-          <p class="source-author">Sara Lynn Hua</p>
-          <p>
-            Explains why shark fin soup remains a status symbol comparable to foie gras or black truffle. Hua notes that the fin itself has no flavor and only provides chewy texture, while false health rumors and a name translating literally to "fish wing" obscure what consumers are eating.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Although a language blog lacks peer-reviewed authority, Hua has no commercial bias to sell shark fin. Her clear cultural breakdown uses <em>Pathos</em> (prestige) and <em>Logos</em> (misleading naming and flavorless texture).
-          </div>
-        </article>
-
-        <!-- Source 3: Duncan (2024) -->
-        <article class="source-card" data-appeals="ethos logos pathos">
-          <div class="source-meta">
-            <span class="source-pub">Smithsonian Magazine · 2024</span>
-            <div class="appeal-tags">
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-              <span class="tag tag-pathos">Pathos</span>
-            </div>
-          </div>
-          <h3>Sharks Are Being Killed at Rising Rates Despite Increased Regulations</h3>
-          <p class="source-author">Catherine Duncan</p>
-          <p>
-            Reports on a recent study showing shark mortality continues rising even after widespread finning bans. Duncan explains that bans accidentally opened new markets for shark meat, meaning stricter catch limits and fishing bans are urgently required.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Highly reliable, up-to-date publication citing marine researchers (<em>Ethos</em>), analyzing the meat-market loophole (<em>Logos</em>), and stressing urgency (<em>Pathos</em>). Minor weakness: summarizes the study rather than providing raw datasets.
-          </div>
-        </article>
-
-        <!-- Source 4: Vance (2016) -->
-        <article class="source-card" data-appeals="ethos logos pathos">
-          <div class="source-meta">
-            <span class="source-pub">National Geographic · 2016</span>
-            <div class="appeal-tags">
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-              <span class="tag tag-pathos">Pathos</span>
-            </div>
-          </div>
-          <h3>The Push to Stop the Killing of Sharks for Their Fins</h3>
-          <p class="source-author">Erik Vance</p>
-          <p>
-            Details how up to 100 million sharks may be killed each year to supply shark fin soup, driven by fins selling around $100/lb while meat brings very little. Highlights WildAid celebrity campaigns (Jackie Chan, Yao Ming) and China's government banquet ban alongside warnings from fisheries scientist Daniel Pauly.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Trusted publication featuring expert fisheries science (<em>Ethos</em>), compelling mortality and price statistics (<em>Logos</em>), and stark emphasis on mass slaughter for soup (<em>Pathos</em>). Minor weakness: 2016 figures are supplemented here by newer 2022–2025 research.
-          </div>
-        </article>
-
-        <!-- Source 5: Nicoletti (2022) -->
-        <article class="source-card" data-appeals="ethos logos">
-          <div class="source-meta">
-            <span class="source-pub">Florida International University · 2022</span>
-            <div class="appeal-tags">
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-            </div>
-          </div>
-          <h3>Two-Thirds of Species in Global Shark Fin Trade at Risk of Extinction</h3>
-          <p class="source-author">Angela Nicoletti</p>
-          <p>
-            Reports on a U.S.–China research team that examined 9,820 fins in a Hong Kong marketplace and identified 86 different shark species—finding two-thirds of traded species at risk of extinction. The most heavily harvested include blue sharks (40% of Chinese markets), silky sharks, scalloped hammerheads, and blacktip sharks.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> University-backed field research based on direct physical market inspection gives this source strong scientific credibility (<em>Ethos</em>) and concrete species-level evidence (<em>Logos</em>).
-          </div>
-        </article>
-
-        <!-- Source 6: Shark Finning Prohibition Act (2000) -->
-        <article class="source-card" data-appeals="ethos logos">
-          <div class="source-meta">
-            <span class="source-pub">U.S. Government Printing Office · 2000</span>
-            <div class="appeal-tags">
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-            </div>
-          </div>
-          <h3>Shark Finning Prohibition Act: Report (to Accompany H.R. 3535)</h3>
-          <p class="source-author">United States Congress / CBO</p>
-          <p>
-            Documents the federal legislation that outlawed shark finning in the United States to stop the wastefulness of discarding 95–99% of a shark's body just for its fins. Identifies Hawaii's native blue shark as the U.S. species most severely impacted by finning.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Primary U.S. Congressional report and Congressional Budget Office record carrying high legal authority (<em>Ethos</em>) and clear quantitative waste figures (<em>Logos</em>) explaining why finning bans began.
-          </div>
-        </article>
-
-        <!-- Source 7: WildAid (2025) -->
-        <article class="source-card" data-appeals="ethos logos pathos">
-          <div class="source-meta">
-            <span class="source-pub">WildAid · Jan. 2025</span>
-            <div class="appeal-tags">
-              <span class="tag tag-ethos">Ethos</span>
-              <span class="tag tag-logos">Logos</span>
-              <span class="tag tag-pathos">Pathos</span>
-            </div>
-          </div>
-          <h3>Researchers Find Endangered Shark Species in Thailand's Shark Fin Trade</h3>
-          <p class="source-author">WildAid</p>
-          <p>
-            Reports that DNA testing of shark fin samples in Thailand uncovered shark species actively at risk of extinction. Emphasizes that overhunting sharks damages the entire oceanic ecosystem and highlights why most of the world now views shark fin soup as an extinction crisis requiring bans.
-          </p>
-          <div class="eval-box">
-            <strong>Source Evaluation:</strong> Very recent 2025 DNA evidence adds modern scientific proof (<em>Logos</em>) and ecological urgency (<em>Pathos</em>). As an advocacy group, WildAid has a conservation mission, so pairing it with university and government sources strengthens overall <em>Ethos</em>.
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Component 3: Call to Action -->
-  <section id="action" class="section cta-section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Component 3 · Call to Action</p>
-        <h2>How You Can Help Protect Sharks Today</h2>
-        <p class="section-lead">
-          Closing the gap between existing finning bans and real population recovery takes both informed consumers and stronger marine policy.
-        </p>
-      </div>
-
-      <div class="action-grid">
-        <div class="action-card">
-          <span class="step-num">01</span>
-          <h3>Know What's on the Menu</h3>
-          <p>Refuse shark fin soup—including dishes labeled "fish wing" (Hua)—as well as shark cartilage supplements and unlabeled shark meat, cutting demand at the source.</p>
-        </div>
-        <div class="action-card">
-          <span class="step-num">02</span>
-          <h3>Push Beyond Finning Bans</h3>
-          <p>Support science-based catch limits, marine sanctuaries, and full trade enforcement that build on laws like the U.S. <em>Shark Finning Prohibition Act</em> to close the shark-meat loophole (Duncan).</p>
-        </div>
-        <div class="action-card">
-          <span class="step-num">03</span>
-          <h3>Back DNA Tracking &amp; Education</h3>
-          <p>Support conservation groups like WildAid and university labs using DNA barcoding and public awareness campaigns to keep endangered species out of global markets (Nicoletti; Vance; WildAid).</p>
-        </div>
-      </div>
-
-      <div class="pledge-box">
-        <div>
-          <h3>Take the Ocean Conservation Pledge</h3>
-          <p>Commit to avoiding shark-derived products and sharing fact-based shark conservation awareness.</p>
-        </div>
-        <button id="pledgeBtn" class="btn btn-primary" type="button">Sign the Pledge</button>
-      </div>
-      <p id="pledgeStatus" class="pledge-status" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <!-- MLA Works Cited & Media Credits -->
-  <section id="works-cited" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Academic Integrity · MLA 9th Edition (Alphabetized)</p>
-        <h2>Works Cited</h2>
-      </div>
-
-      <div class="works-cited-list">
-        <p class="mla-entry">
-          Chong Kio Enterprise Limited. "Shark Fin for Strength and Recovery." <em>Chong Kio Product Encyclopedia</em>, www.chongkio.com/product-encyclopedia/shark-fin/.
-        </p>
-        <p class="mla-entry">
-          Duncan, Catherine. "Sharks Are Being Killed at Rising Rates Despite Increased Regulations." <em>Smithsonian Magazine</em>, 16 Jan. 2024, www.smithsonianmag.com/smart-news/sharks-are-being-killed-at-rising-rates-despite-increased-regulations-180983593/.
-        </p>
-        <p class="mla-entry">
-          Hua, Sara Lynn. "Chinese Food Explained: Shark Fin Soup." <em>TutorABC Chinese Blog</em>, 9 Aug. 2015, blog.tutorabcchinese.com/chinese-culture/shark-fin-soup-china.
-        </p>
-        <p class="mla-entry">
-          Nicoletti, Angela. "Two-Thirds of Species in Global Shark Fin Trade at Risk of Extinction." <em>FIU News</em>, Florida International University, 19 July 2022, news.fiu.edu/2022/shark-fin-trade.
-        </p>
-        <p class="mla-entry">
-          <em>Shark Finning Prohibition Act: Report (to Accompany H.R. 3535) (Including Cost Estimate of the Congressional Budget Office)</em>. U.S. G.P.O., 2000, purl.fdlp.gov/GPO/gpo27662.
-        </p>
-        <p class="mla-entry">
-          Vance, Erik. "The Push to Stop the Killing of Sharks for Their Fins." <em>National Geographic</em>, 9 June 2016, www.nationalgeographic.com/magazine/article/shark-fin-soup-campaign-illegal.
-        </p>
-        <p class="mla-entry">
-          WildAid. "Researchers Find Endangered Shark Species in Thailand's Shark Fin Trade." <em>WildAid</em>, 30 Jan. 2025, wildaid.org/researchers-find-endangered-shark-species-in-thailands-shark-fin-trade/. Accessed 20 Nov. 2026.
-        </p>
-      </div>
-
-      <div class="media-credits">
-        <h3>Visual &amp; Media Credits</h3>
-        <p>
-          All SVG illustrations, ecological cascade diagrams, market donut charts, and interactive estimators on this website are original graphics created for US 101US using cited statistics from Duncan (2024), Nicoletti (2022), the U.S. G.P.O. <em>Shark Finning Prohibition Act</em> report (2000), Vance (2016), and WildAid (2025).
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>US 101US Research Project · Noah Turner &amp; Ian Brandon · Shark Finning &amp; Marine Conservation</p>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <!-- Interactive Scripts (Zero external libraries required) -->
-  <script>
-    // 1. Pros & Cons Perspective Toggle
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const grid = document.getElementById('perspectivesGrid');
-    const cols = document.querySelectorAll('.perspective-col');
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-
-        const view = btn.dataset.view;
-        if (view === 'both') {
-          grid.classList.remove('single-col');
-          cols.forEach(c => c.classList.remove('hidden'));
-        } else {
-          grid.classList.add('single-col');
-          cols.forEach(c => {
-            c.classList.toggle('hidden', c.dataset.col !== view);
-          });
-        }
-      });
-    });
-
-    // 2. Interactive Shark Protection Simulator
-    const slider = document.getElementById('sharkSlider');
-    const countDisplay = document.getElementById('sharkCountDisplay');
-    const finValDisplay = document.getElementById('finValueDisplay');
-    const carcassDisplay = document.getElementById('carcassDisplay');
-    const simMessage = document.getElementById('simMessage');
-
-    function updateSimulator() {
-      const count = parseInt(slider.value, 10);
-      const estFinVal = count * 4 * 100; // ~4 lbs fins * $100/lb (Vance)
-      countDisplay.textContent = count;
-      finValDisplay.textContent = '$' + estFinVal.toLocaleString();
-      carcassDisplay.textContent = count + (count === 1 ? ' living shark' : ' living sharks');
-      simMessage.textContent =
-        count >= 50
-          ? `Protecting ${count} sharks safeguards local marine food webs and prevents massive 95–99% carcass waste.`
-          : `Protecting ${count} ${count === 1 ? 'shark' : 'sharks'} prevents a one-time extraction while preserving years of slow reproduction and ocean balance.`;
-    }
-    slider.addEventListener('input', updateSimulator);
-    updateSimulator();
-
-    // 3. Ethos / Pathos / Logos / Counterclaim Research Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const sourceCards = document.querySelectorAll('.source-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const appeal = btn.dataset.filter;
-        sourceCards.forEach(card => {
-          const appeals = card.dataset.appeals || '';
-          card.classList.toggle('hidden', appeal !== 'all' && !appeals.includes(appeal));
-        });
-      });
-    });
-
-    // 4. Call to Action Pledge Button
-    const pledgeBtn = document.getElementById('pledgeBtn');
-    const pledgeStatus = document.getElementById('pledgeStatus');
-    pledgeBtn.addEventListener('click', () => {
-      pledgeBtn.textContent = 'Pledge Signed ✓';
-      pledgeBtn.disabled = true;
-      pledgeStatus.textContent = 'Thank you for standing up for ocean biodiversity and stronger shark protections!';
-    });
-  </script>
-</body>
-</html>
